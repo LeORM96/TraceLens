@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "description": "Replay this trace and assert the current diagnostic verdict; this is not a live system repair.",
+  "events": [
+    {
+      "id": "e01",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:20.008Z",
+      "stage": "device",
+      "type": "sample",
+      "seq": 220,
+      "age_ms": 28,
+      "status": null,
+      "message": "Temperature sample",
+      "value": 19.5
+    },
+    {
+      "id": "e02",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:20.080Z",
+      "stage": "gateway",
+      "type": "receive",
+      "seq": 220,
+      "age_ms": null,
+      "status": null,
+      "message": "Received frame",
+      "value": null
+    },
+    {
+      "id": "e03",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:20.150Z",
+      "stage": "gateway",
+      "type": "drop",
+      "seq": 220,
+      "age_ms": null,
+      "status": null,
+      "message": "Outbound queue full",
+      "value": null
+    },
+    {
+      "id": "e04",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:20.500Z",
+      "stage": "browser",
+      "type": "render",
+      "seq": 214,
+      "age_ms": null,
+      "status": null,
+      "message": "Dashboard rendered",
+      "value": null
+    },
+    {
+      "id": "e05",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:20.650Z",
+      "stage": "browser",
+      "type": "heartbeat",
+      "seq": null,
+      "age_ms": null,
+      "status": null,
+      "message": "Service heartbeat",
+      "value": null
+    },
+    {
+      "id": "e06",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:21.002Z",
+      "stage": "device",
+      "type": "sample",
+      "seq": 221,
+      "age_ms": 57,
+      "status": null,
+      "message": "Temperature sample",
+      "value": 19.7
+    },
+    {
+      "id": "e07",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:21.080Z",
+      "stage": "gateway",
+      "type": "receive",
+      "seq": 221,
+      "age_ms": null,
+      "status": null,
+      "message": "Received frame",
+      "value": null
+    },
+    {
+      "id": "e08",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:21.150Z",
+      "stage": "gateway",
+      "type": "drop",
+      "seq": 221,
+      "age_ms": null,
+      "status": null,
+      "message": "Outbound queue full",
+      "value": null
+    },
+    {
+      "id": "e09",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:21.500Z",
+      "stage": "browser",
+      "type": "render",
+      "seq": 214,
+      "age_ms": null,
+      "status": null,
+      "message": "Dashboard rendered",
+      "value": null
+    },
+    {
+      "id": "e10",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:22.023Z",
+      "stage": "device",
+      "type": "sample",
+      "seq": 222,
+      "age_ms": 21,
+      "status": null,
+      "message": "Temperature sample",
+      "value": 21.5
+    },
+    {
+      "id": "e11",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:22.080Z",
+      "stage": "gateway",
+      "type": "receive",
+      "seq": 222,
+      "age_ms": null,
+      "status": null,
+      "message": "Received frame",
+      "value": null
+    },
+    {
+      "id": "e12",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:22.150Z",
+      "stage": "gateway",
+      "type": "drop",
+      "seq": 222,
+      "age_ms": null,
+      "status": null,
+      "message": "Outbound queue full",
+      "value": null
+    },
+    {
+      "id": "e13",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:22.500Z",
+      "stage": "browser",
+      "type": "render",
+      "seq": 214,
+      "age_ms": null,
+      "status": null,
+      "message": "Dashboard rendered",
+      "value": null
+    },
+    {
+      "id": "e14",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:22.650Z",
+      "stage": "api",
+      "type": "heartbeat",
+      "seq": null,
+      "age_ms": null,
+      "status": null,
+      "message": "Service heartbeat",
+      "value": null
+    }
+  ],
+  "expectedDiagnostic": "gateway",
+  "expectedCitations": [
+    "e03",
+    "e08",
+    "e12"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Replay this trace and assert the current diagnostic verdict; this is not a live system repair.",
+  "events": [
+    {
+      "id": "e01",
+      "trace": "trace-11",
+      "timestamp": "2026-01-01T00:18:20.800Z",
+      "stage": "browser",
+      "type": "render",
+      "seq": 219,
+      "age_ms": null,
+      "status": null,
+      "message": "Display observation",
+      "value": null
+    }
+  ],
+  "expectedDiagnostic": "unknown",
+  "expectedCitations": []
+}
