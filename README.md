@@ -3,6 +3,8 @@
 
 TraceLens is a small, no-key, open-source fault-investigation lab. Replay synthetic greenhouse telemetry across device, gateway, API and browser layers; inspect a learned diagnostic, the exact cited event IDs and a deterministic rule baseline. Export a sanitized replay fixture and rerun the diagnostic in CI. Import your own normalized, single-trace JSON or NDJSON data locally.
 
+**[Try the public demo](https://leorm96.github.io/TraceLens/)** — no login or API key required.
+
 ## Run
 
 Requires Node.js 20+ for development/tests and Python 3 for the included static server. No dependencies or external services.
