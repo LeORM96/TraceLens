@@ -1,18 +1,42 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="TraceLens — an evidence-first machine learning lab for device-to-cloud failures."><meta name="color-scheme" content="dark light"><title>TraceLens | Incident investigation lab</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="TraceLens — an evidence-first machine learning lab for device-to-cloud failures."><meta name="color-scheme" content="light dark"><title>TraceLens | Incident investigation lab</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="top"><a class="brand" href="./"><img src="favicon.svg" alt=""><span>TraceLens<small> / lab</small></span></a><div class="top-right"><span class="badge"><i></i> LOCAL INFERENCE</span><button id="theme" aria-label="Toggle color theme">◐ Theme</button></div></header>
-<main>
-<section class="hero"><div><div class="eyebrow">OPEN SOURCE · OBSERVABILITY / ML</div><h1>Find the break.<br><span>Follow the evidence.</span></h1><p>Replay a device-to-cloud incident, identify the likely failure layer, and inspect the exact events behind the diagnosis.</p></div><div class="hero-stat"><div class="eyebrow">LAB MODEL V1</div><strong>400</strong><span>Synthetic training traces</span><div class="stat-divider"></div><span>4 pipeline layers · 7 scenarios</span><small>No API key. No uploads.</small></div></section>
-<section class="controls panel"><div><label for="scenario">INCIDENT SCENARIO</label><select id="scenario"><option value="sensor">01 · Sensor freezes</option><option value="gateway">02 · Gateway drops frames</option><option value="api">03 · API rejects payload</option><option value="browser">04 · Browser state stays stale</option><option value="healthy">05 · Healthy baseline</option><option value="unknown">06 · Incomplete evidence</option><option value="multiple">07 · Overlapping faults</option></select></div><div class="control-buttons"><button id="replay" class="primary">Analyze trace →</button><button id="new-seed">↻ New variation</button><button id="import-button">↑ Import JSON / NDJSON</button><input type="file" id="import" accept=".json,.jsonl,.ndjson" hidden></div><div id="status" role="status">Built-in synthetic traces only, unless you import a file.</div></section>
+<div class="shell">
+<aside class="sidebar" aria-label="TraceLens navigation">
+  <a class="brand" href="./"><img src="favicon.svg" alt=""><span>Trace<span class="brand-gradient">Lens</span><small>AI INVESTIGATION LAB</small></span></a>
+  <button id="sidebar-new" class="primary new-incident"><span aria-hidden="true">✦</span> New investigation</button>
+  <nav class="nav-group" aria-label="Workspace">
+    <span class="nav-label">WORKSPACE</span>
+    <a class="nav-item" href="#workspace"><span class="nav-icon" aria-hidden="true">⌘</span> Overview</a>
+    <a class="nav-item" href="#diagnosis"><span class="nav-icon" aria-hidden="true">◈</span> Diagnosis</a>
+    <a class="nav-item" href="#events"><span class="nav-icon" aria-hidden="true">≋</span> Event timeline</a>
+    <a class="nav-item" href="#evaluation"><span class="nav-icon" aria-hidden="true">▥</span> Evaluation</a>
+  </nav>
+  <div class="scenario-library"><div class="nav-label">INCIDENT LIBRARY</div>
+    <button class="scenario-link" data-scenario="sensor"><span class="scenario-marker"></span> Sensor freezes</button>
+    <button class="scenario-link" data-scenario="gateway"><span class="scenario-marker"></span> Gateway drops</button>
+    <button class="scenario-link" data-scenario="api"><span class="scenario-marker"></span> API rejection</button>
+    <button class="scenario-link" data-scenario="browser"><span class="scenario-marker"></span> Stale browser</button>
+    <button class="scenario-link" data-scenario="healthy"><span class="scenario-marker"></span> Healthy baseline</button>
+    <button class="scenario-link" data-scenario="unknown"><span class="scenario-marker"></span> Missing evidence</button>
+    <button class="scenario-link" data-scenario="multiple"><span class="scenario-marker"></span> Overlapping faults</button>
+  </div>
+  <div class="sidebar-bottom"><div class="model-card"><span class="model-icon" aria-hidden="true">✦</span><div><strong>TraceLens ML v1</strong><small>Local, private inference</small></div></div><a class="source-link" href="https://github.com/LeORM96/TraceLens">Open-source repository →</a></div>
+</aside>
+<div class="workspace">
+<header class="top"><div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong>Incident lab</strong></div><div class="top-right"><span class="badge"><i></i> LOCAL INFERENCE</span><button id="theme" aria-label="Toggle color theme"><span aria-hidden="true">◐</span> Theme</button></div></header>
+<main id="workspace">
+<section class="hero"><div class="orb-wrap" aria-hidden="true"><div class="orb-ring"></div><div class="orb"><span></span></div><span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✧</span></div><div class="eyebrow hero-eyebrow">✦ EVIDENCE-FIRST INTELLIGENCE</div><h1>Where did the <span>signal break?</span></h1><p>Investigate the full journey from device to dashboard. TraceLens finds the likely failure, cites the events and helps you reproduce it.</p><div class="hero-chips"><span>◈ 400 training traces</span><span>◎ 4 pipeline layers</span><span>✦ 7 scenarios</span></div></section>
+<section class="controls panel" aria-label="Analyze incident"><div class="composer-heading"><span class="composer-icon" aria-hidden="true">⌁</span><div><h2>Start an investigation</h2><p>Choose a synthetic incident or bring your own trace.</p></div></div><div class="composer-select"><label for="scenario">INCIDENT SCENARIO</label><select id="scenario"><option value="sensor">01 · Sensor freezes</option><option value="gateway">02 · Gateway drops frames</option><option value="api">03 · API rejects payload</option><option value="browser">04 · Browser state stays stale</option><option value="healthy">05 · Healthy baseline</option><option value="unknown">06 · Incomplete evidence</option><option value="multiple">07 · Overlapping faults</option></select></div><div class="control-buttons"><button id="new-seed">↻ New variation</button><button id="import-button">↑ Import trace</button><button id="replay" class="primary">Analyze trace <span aria-hidden="true">→</span></button><input type="file" id="import" accept=".json,.jsonl,.ndjson" hidden></div><div id="status" role="status">Built-in synthetic traces only, unless you import a file.</div></section>
+<div class="section-label"><div><span class="eyebrow">LIVE TRACE / SYSTEM MAP</span><h2>Signal journey</h2></div><span class="context-label">Device → gateway → API → browser</span></div>
 <section class="pipeline" aria-label="Pipeline overview" id="pipeline"></section>
-<div class="grid">
+<div class="grid" id="diagnosis">
 <section class="panel diagnosis" aria-labelledby="verdict-title"><div class="section-head"><div><div class="eyebrow">01 / INFERENCE</div><h2 id="verdict-title">Diagnostic verdict</h2></div><span class="tag" id="verdict-tag"></span></div><div id="verdict" aria-live="polite"></div><div class="subhead">LEARNED CLASS SCORES</div><div id="scores"></div><p class="fine">Normalized model scores, not calibrated real-world probabilities. Evidence gates can override the top score.</p><div id="baseline"></div></section>
 <section class="panel evidence" aria-labelledby="evidence-title"><div class="section-head"><div><div class="eyebrow">02 / EXPLAINABILITY</div><h2 id="evidence-title">Supporting events</h2></div><span class="tag" id="citation-count"></span></div><div id="citations"></div><div class="subhead">REPRODUCTION CHECKLIST</div><ol id="actions"></ol><div class="actions"><button id="export">↓ Replay fixture</button><button id="compare">Remove cited events</button></div><div id="counterfactual" class="fine" role="status"></div></section>
 </div>
-<section class="panel timeline"><div class="section-head"><div><div class="eyebrow">03 / CORRELATED TRACE</div><h2>Event timeline</h2></div><span class="tag" id="event-count"></span></div><div class="filters" id="filters" aria-label="Event stage filters"></div><div class="table-wrap"><table><thead><tr><th>Offset</th><th>Stage</th><th>Event ID</th><th>Signal</th><th>Seq.</th><th>Details</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
-<section class="panel eval"><div><div class="eyebrow">04 / MODEL EVALUATION</div><h2>Reproducible, not magical.</h2><p>The lab trains a Bernoulli Naive Bayes classifier from synthetic labeled traces. Held-out seeded variations test known failure signatures, ambiguity and citation integrity. Compare against a deterministic rule baseline.</p></div><div><button id="evaluate">Run held-out benchmark</button><div id="results" role="status" class="benchmark"></div></div></section>
+<section class="panel timeline" id="events"><div class="section-head"><div><div class="eyebrow">03 / CORRELATED TRACE</div><h2>Event timeline</h2></div><span class="tag" id="event-count"></span></div><div class="filters" id="filters" aria-label="Event stage filters"></div><div class="table-wrap"><table><thead><tr><th>Offset</th><th>Stage</th><th>Event ID</th><th>Signal</th><th>Seq.</th><th>Details</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
+<section class="panel eval" id="evaluation"><div><div class="eyebrow">04 / MODEL EVALUATION</div><h2>Reproducible, not magical.</h2><p>The lab trains a Bernoulli Naive Bayes classifier from synthetic labeled traces. Held-out seeded variations test known failure signatures, ambiguity and citation integrity. Compare against a deterministic rule baseline.</p></div><div><button id="evaluate">Run held-out benchmark</button><div id="results" role="status" class="benchmark"></div></div></section>
 <footer>TraceLens · MIT-licensed source · Synthetic greenhouse lab · No live-system changes. <span>Designed for developers and researchers.</span></footer>
-</main><script type="module" src="src/app.mjs"></script>
+</main></div></div><script type="module" src="src/app.mjs"></script>
 </body></html>
