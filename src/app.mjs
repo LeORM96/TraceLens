@@ -1,5 +1,5 @@
 import {scenario,CASES,STAGES,testSet} from "./fixtures.mjs";
-import {analyze,adapters,reproduction} from "./engine.mjs";
+import {analyze,adapters,reproduction,redactedReproduction} from "./engine.mjs";
 const $=id=>document.getElementById(id);
 const node=(tag,content,cls)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;if(cls)el.className=cls;return el;};
 const title=s=>s==="api"?"API":s[0].toUpperCase()+s.slice(1);
@@ -46,7 +46,9 @@ $("sidebar-new").onclick=()=>{seed++;run();goWorkspace();};
 $("scenario").onchange=run;$("replay").onclick=run;$("new-seed").onclick=()=>{seed++;run();};
 $("import-button").onclick=()=>$("import").click();
 $("import").onchange=async()=>{const file=$("import").files[0];if(!file)return;try{if(file.size>2_000_000)throw Error("File exceeds 2 MB limit.");const txt=await file.text();let events;if(file.name.endsWith(".json")){const parsed=JSON.parse(txt);events=adapters.json(JSON.stringify(Array.isArray(parsed)?parsed:parsed.events));}else events=adapters.ndjson(txt);load(events,"Imported "+file.name);markScenario(null);}catch(e){$("status").textContent="Import rejected: "+e.message;}finally{$("import").value="";}};
-$("export").onclick=()=>{const data=JSON.stringify(reproduction(current),null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=node("a");a.href=url;a.download="tracelens-replay.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
+function downloadFixture(fixture,name){const data=JSON.stringify(fixture,null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=node("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);}
+$("export").onclick=()=>downloadFixture(reproduction(current),"tracelens-replay.json");
+$("export-redacted").onclick=()=>downloadFixture(redactedReproduction(current),"tracelens-redacted-replay.json");
 $("compare").onclick=()=>{const ids=new Set(current.citations.flatMap(c=>c.ids));const remaining=current.events.filter(e=>!ids.has(e.id));try{$("counterfactual").textContent="Without "+ids.size+" cited events: "+analyze(remaining).diagnosis+". Evidence ablation is a sensitivity check, not proof of causation.";}catch{$("counterfactual").textContent="Removing cited events leaves no valid trace. Collect more observations.";}}
 $("evaluate").onclick=()=>{const rows=testSet().map(({label,events})=>{const r=analyze(events);return {expected:label==="multiple"?"unknown":label,actual:r.label,baseline:r.baseline,valid:r.citations.every(c=>c.ids.every(id=>r.events.some(e=>e.id===id)))};});const c=rows.filter(x=>x.expected===x.actual).length,b=rows.filter(x=>x.expected===x.baseline).length,v=rows.filter(x=>x.valid).length;const result=$("results");result.replaceChildren(node("strong",c+" / "+rows.length+" correct"),node("p","Rule baseline: "+b+"/"+rows.length+" · Valid citation references: "+v+"/"+rows.length+" · Synthetic held-out seeds only."));};
 $("theme").onclick=()=>{const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("tracelens-theme",theme);}catch{}};

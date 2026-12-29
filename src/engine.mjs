@@ -79,6 +79,26 @@ export function analyze(input,model=MODEL){
   return {label,layer:CASES[label].layer,diagnosis:CASES[label].name,score:abstain?null:best.score,ranked,citations,actions:CASES[label].actions,baseline:ruleBaseline(events),events,features,reason:abstain?(found.length>1?"Conflicting failure signatures":stages.length<3?"Insufficient stage coverage":"Model lacks corroborating evidence or confidence"):"Evidence gate passed",model:"Synthetic Bernoulli Naive Bayes v1"};
 }
 export function reproduction(result){
-  // Declarative, read-only reproduction: replay exactly those sanitized events.
+  // Replay normalized events; source IDs, messages and values may still be sensitive.
   return {version:1,description:"Replay this trace and assert the current diagnostic verdict; this is not a live system repair.",events:result.events,expectedDiagnostic:result.label,expectedCitations:[...new Set(result.citations.flatMap(c=>c.ids))]};
+}
+
+// Build a minimal diagnostic reproduction without source identifiers, absolute
+// timestamps, messages or raw measurements. Preserve only model-relevant
+// comparisons. The result is not an anonymization guarantee or forensic log.
+export function redactedReproduction(result){
+  const normalized=normalize(result.events);
+  const sequences=[...new Set(normalized.flatMap(e=>e.seq===null?[]:[e.seq]))].sort((a,b)=>a-b);
+  const ranks=new Map(sequences.map((seq,i)=>[seq,i]));
+  const recognized=new Set(["sample","receive","drop","forward","reject","store","render","heartbeat"]);
+  const events=normalized.map((e,i)=>({
+    id:"event-"+String(i+1).padStart(6,"0"),trace:"redacted-trace",
+    timestamp:new Date(Date.UTC(2000,0,1)+i).toISOString(),
+    stage:e.stage,type:recognized.has(e.type)?e.type:"other",
+    seq:e.seq===null?null:ranks.get(e.seq),
+    age_ms:e.age_ms===null?null:e.age_ms>2000?2001:0,
+    status:e.status===null?null:e.status>=400?500:200
+  }));
+  const replay=analyze(events);
+  return {...reproduction(replay),description:"Minimal diagnostic replay: synthetic IDs/times, ranked sequences, bucketed ages/statuses, no text or measured values. Review before sharing."};
 }

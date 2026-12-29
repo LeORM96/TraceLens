@@ -5,11 +5,20 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '22', '24']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm run evaluate
-      - run: node src/replay.mjs examples/browser.json
+      - run: |
+          for file in examples/*.json; do
+            node src/replay.mjs --json "$file"
+          done
+      - run: |
+          node src/replay.mjs --redact examples/browser.json > /tmp/replay.json
+          node src/replay.mjs --json --expect browser /tmp/replay.json

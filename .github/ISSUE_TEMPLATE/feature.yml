@@ -1,0 +1,23 @@
+name: Improvement or adapter
+description: Propose a focused feature, documentation update, or source adapter
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case and current limitation
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed approach
+      description: Explain field mapping and expected evidence. Use fictional data only.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How can we test it?
+    validations:
+      required: true

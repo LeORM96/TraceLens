@@ -1,9 +1,13 @@
 # TraceLens
 **Evidence-first machine learning for device-to-cloud incident replay.**
 
-TraceLens is a small, no-key, open-source fault-investigation lab. Replay synthetic greenhouse telemetry across device, gateway, API and browser layers; inspect a learned diagnostic, the exact cited event IDs and a deterministic rule baseline. Export a sanitized replay fixture and rerun the diagnostic in CI. Import your own normalized, single-trace JSON or NDJSON data locally.
+TraceLens is a small, no-key, open-source fault-investigation lab. Replay synthetic greenhouse telemetry across device, gateway, API and browser layers; inspect a learned diagnostic, the exact cited event IDs and a deterministic rule baseline. Export a full replay or a minimal redacted diagnostic fixture and rerun it in CI. Import your own normalized, single-trace JSON or NDJSON data locally.
 
 **[Try the public demo](https://leorm96.github.io/TraceLens/)** — no login or API key required.
+
+[![Regression tests](https://github.com/LeORM96/TraceLens/actions/workflows/test.yml/badge.svg)](https://github.com/LeORM96/TraceLens/actions/workflows/test.yml) · [MIT license](LICENSE) · [Releases](https://github.com/LeORM96/TraceLens/releases) · [Contributor guide](CONTRIBUTING.md)
+
+TraceLens is early-stage. It is useful for teaching incident diagnosis, rehearsing synthetic failures, and creating repeatable regression fixtures for instrumented device-to-cloud pipelines. No adoption or production-accuracy claim is made.
 
 ## Run
 
@@ -22,6 +26,20 @@ node src/replay.mjs examples/browser.json
 ```
 
 The command asserts the diagnosis and cited IDs for a replay fixture, exits nonzero on mismatch, and prints evidence plus suggested next investigation steps. It does not execute commands on a live device or service.
+
+### CI and privacy-friendly repros
+
+```sh
+node src/replay.mjs --json --expect browser examples/browser.json
+node src/replay.mjs --redact examples/browser.json > share-replay.json
+node src/replay.mjs --json share-replay.json
+```
+
+`--json` emits one JSON document on success (diagnostic, citations, baseline and assertion results). `--expect` checks a verdict even for bare event arrays or NDJSON. Invalid input or any failed assertion exits nonzero and reports to stderr. `--redact` emits a replay fixture for minimal diagnostic reproduction. The browser's **Redacted replay** button uses the same exporter.
+
+A full replay preserves normalized source IDs, messages, timestamps, sequences and values; it is **not anonymized**. The redacted variant uses synthetic IDs/timestamps, replaces correlation IDs, ranks sequence numbers, buckets ages and statuses, drops messages and measured values and replaces unrecognized event types. It retains event order, stage patterns, and model-relevant comparisons. Inspect all outputs before sharing: the retained event pattern can itself be sensitive. The redacted output is not suitable as a forensic record and is not a guarantee of anonymity.
+
+See [integration recipe](docs/integration.md) for mapping source logs, CI checks, and evidence limitations. No npm registry install or telemetry tracking is required.
 
 ## Architecture
 
@@ -64,4 +82,4 @@ Current benchmark: 245/245 held-out synthetic verdicts correct, including 70/70 
 
 ## Contributing
 
-Read CONTRIBUTING.md. Run tests and evaluate before submitting changes, document source/label provenance and cite any external datasets. Original code and fictional fixtures under MIT.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md) and [SECURITY.md](SECURITY.md). Run tests and evaluate before submitting changes, document source/label provenance and cite any external datasets. Bug reports and adapter ideas are welcome via [GitHub Issues](https://github.com/LeORM96/TraceLens/issues/new/choose). Original code and fictional fixtures under MIT.
