@@ -2,6 +2,32 @@
 
 TraceLens is an educational, evidence-first diagnostic tool for a specific four-stage event contract. It does not directly ingest OpenTelemetry spans, arbitrary vendor logs or live devices. Adapt your own records explicitly and validate the mapping. All examples here are fictional.
 
+## Try one fictional measurement
+
+From the repository root, generate two independent replays with the
+[mock producer](../examples/mock-device.mjs). Use new filenames to avoid
+overwriting existing files.
+
+```sh
+node examples/mock-device.mjs healthy > healthy.ndjson
+node src/replay.mjs --json --expect healthy healthy.ndjson
+node examples/mock-device.mjs stale-client > stale.ndjson
+node src/replay.mjs --json --expect browser stale.ndjson
+```
+
+Each line represents an observation. The probe reports sample 42 with an
+age of 15 ms. The relay forwards it and the API records a successful write
+(status 201). The screen reports the sequence it actually displayed.
+In the healthy case this is 42. In the stale case only the displayed sequence
+changes, to 41. Look for the IDs `write` and `screen` under `render_matches`
+or `stale_render` to see which observations support the comparison.
+
+Try deleting the last line of `stale.ndjson` and replaying it with
+`--expect unknown`. Without a render observation the tool cannot tell what
+the screen showed. A malformed sequence or a different trace ID on that
+line instead causes an input error. Keep the two files separate because
+the example reuses the same event IDs. All values and times are fictional.
+
 ## 1. Correlate and normalize
 
 For each incident, collect one correlation trace across the device, gateway, API and browser. Map each observation to an event object; don't derive missing failure facts from absent logs.

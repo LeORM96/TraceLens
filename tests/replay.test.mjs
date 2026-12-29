@@ -71,3 +71,48 @@ test("CLI rejects oversized, malformed, and mixed-trace inputs",()=>withTemp(dir
   writeFileSync(mixed,[...scenario("unknown",1).events,...scenario("unknown",2).events.map(e=>({...e,id:"e2"}))].map(e=>JSON.stringify(e)).join("\n"));
   for(const p of [large,bad,mixed])assert.notEqual(run("--json",p).status,0);
 }));
+
+const producer=fileURLToPath(new URL("../examples/mock-device.mjs",import.meta.url));
+function produce(mode){
+  const result=spawnSync(process.execPath,[producer,mode],{encoding:"utf8"});
+  assert.equal(result.status,0,result.stderr);
+  return result.stdout;
+}
+
+test("mock device reports the observed sequences and cites their source IDs",()=>withTemp(dir=>{
+  const file=join(dir,"device.ndjson");
+  for(const [mode,label,feature] of [
+    ["healthy","healthy","render_matches"],
+    ["stale-client","browser","stale_render"]
+  ]){
+    writeFileSync(file,produce(mode));
+    const result=run("--json","--expect",label,file);
+    assert.equal(result.status,0,result.stderr);
+    const report=JSON.parse(result.stdout);
+    assert.equal(report.label,label);
+    assert.deepEqual(report.citations.find(c=>c.feature===feature)?.ids,["write","screen"]);
+    if(label==="healthy"){
+      assert.deepEqual(report.citations.find(c=>c.feature==="stages_complete")?.ids,
+        ["probe","relay","write","screen"]);
+    }
+  }
+}));
+
+test("mock device replay distinguishes absent, malformed and unrelated observations",()=>withTemp(dir=>{
+  const file=join(dir,"device.ndjson");
+  const events=produce("stale-client").trim().split("\n").map(line=>JSON.parse(line));
+  const screen=events.pop();
+  writeFileSync(file,events.map(e=>JSON.stringify(e)).join("\n"));
+  const missing=run("--json","--expect","unknown",file);
+  assert.equal(missing.status,0,missing.stderr);
+  assert.deepEqual(JSON.parse(missing.stdout).citations,[]);
+  for(const [change,error] of [
+    [{seq:"41"},/Invalid sequence at screen/],
+    [{trace:"other"},/mixed traces/]
+  ]){
+    writeFileSync(file,[...events,{...screen,...change}].map(e=>JSON.stringify(e)).join("\n"));
+    const invalid=run("--json",file);
+    assert.equal(invalid.status,1);
+    assert.match(invalid.stderr,error);
+  }
+}));
