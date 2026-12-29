@@ -1,5 +1,13 @@
 import {CASES,STAGES,trainingSet} from "./fixtures.mjs";
 export const FEATURES=["stale_sample","gateway_drop","api_reject","stale_render","sensor_fresh","gateway_forward","api_store","render_matches","stages_complete"];
+function validTimestamp(value){
+  if(typeof value!=="string")return false;
+  const match=/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(value);
+  if(!match||!Number.isFinite(Date.parse(value)))return false;
+  // Check the local date before applying the offset. Date.parse rolls April 31 into May.
+  return new Date(match[1]+"T00:00:00Z").toISOString().startsWith(match[1]);
+}
+
 export function normalize(input){
   if(!Array.isArray(input)||!input.length||input.length>5000)throw Error("Expected 1–5,000 event objects.");
   const ids=new Set();
@@ -8,7 +16,7 @@ export function normalize(input){
     const {id,trace,timestamp,stage,type,seq=null,age_ms=null,status=null,message="",value=null}=e;
     if(typeof id!=="string"||!id.trim()||id.length>100||ids.has(id))throw Error("Each event needs a unique, nonempty ID (max 100 chars).");
     ids.add(id);
-    if(typeof trace!=="string"||!trace.trim()||trace.length>100||typeof timestamp!=="string"||!Number.isFinite(Date.parse(timestamp))||!STAGES.includes(stage)||typeof type!=="string"||!type.trim()||type.length>80)throw Error("Invalid trace, timestamp, stage or type at "+id);
+    if(typeof trace!=="string"||!trace.trim()||trace.length>100||!validTimestamp(timestamp)||!STAGES.includes(stage)||typeof type!=="string"||!type.trim()||type.length>80)throw Error("Invalid trace, timestamp, stage or type at "+id);
     if(seq!==null&&(!Number.isSafeInteger(seq)||seq<0))throw Error("Invalid sequence at "+id);
     if(age_ms!==null&&(!Number.isFinite(age_ms)||age_ms<0))throw Error("Invalid sample age at "+id);
     if(status!==null&&(!Number.isInteger(status)||status<100||status>599))throw Error("Invalid status at "+id);

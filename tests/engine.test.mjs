@@ -36,3 +36,23 @@ test("abstains for healthy-looking but insufficient traces",()=>{const events=sc
 test("replay fixture is portable and preserves citation IDs",()=>{const r=analyze(scenario("browser").events),fixture=JSON.parse(JSON.stringify(reproduction(r))),out=analyze(fixture.events);assert.equal(out.label,fixture.expectedDiagnostic);assert.deepEqual([...new Set(out.citations.flatMap(c=>c.ids))],fixture.expectedCitations);});
 test("malicious content remains inert data and unknown fields dropped",()=>{const e=scenario("healthy").events;const normalized=normalize(e.map(x=>({...x,message:"<img onerror=alert(1)>",label:"sensor"})));assert.equal(normalized[0].message,"<img onerror=alert(1)>");assert.ok(!Object.hasOwn(normalized[0],"label"));});
 test("unsupported event types never create a positive evidence signal",()=>{const events=scenario("healthy").events.map(e=>({...e,type:"unrecognized",status:null}));assert.equal(analyze(events).label,"unknown");});
+
+test("timestamps require an explicit zone and a real calendar date",()=>{
+  const e=scenario("healthy").events[0];
+  for(const timestamp of [
+    "01/02/2026", "2026-01-01", "2026-01-01T00:00:00",
+    "2026-01-01 01:00:00Z", "2026-02-29T10:00:00Z", "2024-04-31T23:45:00+02:00",
+    "2026-01-01T24:00:00Z", "2026-01-01T00:00:00+24:00", "2026-01-01T00:00:00-05:60"
+  ])assert.throws(()=>normalize([{...e,timestamp}]),/timestamp/,timestamp);
+});
+
+test("equivalent offsets sort by ID after UTC normalization across leap day",()=>{
+  const e=scenario("healthy").events[0];
+  const events=normalize([
+    {...e,id:"c",timestamp:"2024-03-01T05:15:00.1+05:30"},
+    {...e,id:"a",timestamp:"2024-02-29T23:45:00.100Z"},
+    {...e,id:"b",timestamp:"2024-02-29T19:45:00.10-04:00"}
+  ]);
+  assert.deepEqual(events.map(e=>e.id),["a","b","c"]);
+  assert.ok(events.every(e=>e.timestamp==="2024-02-29T23:45:00.100Z"));
+});
