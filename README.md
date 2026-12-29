@@ -61,6 +61,8 @@ JSON / NDJSON / synthetic simulator
 
 ### Event contract
 
+Use `YYYY-MM-DDTHH:mm:ss` with an optional 1–3 fractional second digits and a required `Z` or `±HH:mm` offset. For example, `2026-01-01T05:30:00+05:30` and `2026-01-01T00:00:00Z` represent the same instant. Replay orders ties by event ID. Older traces with local times, date-only strings or impossible dates now fail validation. Add the original time zone before importing a local time.
+
 Each input object requires a unique nonempty `id`, a common `trace` correlation ID, ISO timestamp, `stage` (device, gateway, api, browser), and a nonempty `type`. Optional `seq` is a nonnegative safe integer, `age_ms` is a nonnegative sample age, `status` is HTTP 100–599, `message` is display-only text, `value` is numeric. Recognized operational types: sample, receive, drop, forward, reject, store, render, heartbeat. Mixed traces are rejected, not silently merged. Max 5,000 events / 2 MB on import; unknown fields discarded, content rendered as text.
 
 ```json
