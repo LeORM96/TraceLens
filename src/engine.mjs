@@ -69,14 +69,25 @@ export function analyze(input,model=MODEL){
   const mx=Math.max(...scores.map(x=>x.log)), sum=scores.reduce((a,x)=>a+Math.exp(x.log-mx),0);
   const ranked=scores.map(x=>({label:x.label,score:Math.exp(x.log-mx)/sum})).sort((a,b)=>b.score-a.score);
   const best=ranked[0], found=Object.entries(signals).filter(([,key])=>features[key]);
-  // Guard against sparse, conflicting, unsupported or out-of-distribution inputs.
-  const bestSignal=signals[best.label];
-  const supported=best.label==="healthy"?features.sensor_fresh&&features.api_store&&features.render_matches:bestSignal&&features[bestSignal];
-  const abstain=stages.length<3||found.length>1||!supported||best.score<.72;
-  const label=abstain?"unknown":best.label;
-  const selected=abstain?found.map(([,f])=>f):label==="healthy"?["render_matches","stages_complete"]:[bestSignal];
+  // The classifier was trained on isolated synthetic signatures. A trace may
+  // include both a healthy prefix and a later fault. Never let earlier positive
+  // observations mask an explicitly recorded fault; identify the fallback.
+  let label="unknown", decisionSource="abstention", score=null, reason;
+  if(stages.length<3) reason="Insufficient stage coverage";
+  else if(found.length>1) reason="Conflicting failure signatures";
+  else if(found.length===1){
+    label=found[0][0];
+    if(best.label===label&&best.score>=.72){
+      decisionSource="model";score=best.score;reason="Evidence gate passed";
+    }else{
+      decisionSource="rule";reason="Explicit single-fault evidence; model did not agree above threshold. Rule-supported, not model confidence.";
+    }
+  }else if(best.label==="healthy"&&features.sensor_fresh&&features.api_store&&features.render_matches&&best.score>=.72){
+    label="healthy";decisionSource="model";score=best.score;reason="Evidence gate passed";
+  }else reason="Model lacks corroborating evidence or confidence";
+  const selected=label==="unknown"?found.map(([,f])=>f):label==="healthy"?["render_matches","stages_complete"]:[signals[label]];
   const citations=selected.flatMap(f=>evidence[f].length?[{feature:f,explanation:explain[f],ids:evidence[f]}]:[]);
-  return {label,layer:CASES[label].layer,diagnosis:CASES[label].name,score:abstain?null:best.score,ranked,citations,actions:CASES[label].actions,baseline:ruleBaseline(events),events,features,reason:abstain?(found.length>1?"Conflicting failure signatures":stages.length<3?"Insufficient stage coverage":"Model lacks corroborating evidence or confidence"):"Evidence gate passed",model:"Synthetic Bernoulli Naive Bayes v1"};
+  return {label,layer:CASES[label].layer,diagnosis:CASES[label].name,score,ranked,citations,actions:CASES[label].actions,baseline:ruleBaseline(events),events,features,reason,decisionSource,model:"Synthetic Bernoulli Naive Bayes v1"};
 }
 export function reproduction(result){
   // Replay normalized events; source IDs, messages and values may still be sensitive.

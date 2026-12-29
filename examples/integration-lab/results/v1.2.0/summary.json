@@ -1,0 +1,605 @@
+{
+  "scope": "Controlled local runtime pipeline; emulated sensor, actual bounded queue, HTTP server and Chromium DOM. No physical hardware, production traffic, independent users or customer data.",
+  "trials": 21,
+  "correct_diagnoses": 21,
+  "rule_baseline_correct": 21,
+  "valid_citation_ids": 21,
+  "correct_evidence_features": 21,
+  "runtime_assertions_pass": 21,
+  "decision_sources": {
+    "model": 3,
+    "rule": 12,
+    "abstention": 6,
+    "legacy": 0
+  },
+  "rows": [
+    {
+      "case": "healthy",
+      "trial": 1,
+      "expected": "healthy",
+      "predicted": "healthy",
+      "rule_baseline": "healthy",
+      "decision_source": "model",
+      "model_score": 0.9996933753413969,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "render_matches",
+        "stages_complete"
+      ],
+      "citation_ids": [
+        "obs-0004",
+        "obs-0005",
+        "obs-0009",
+        "obs-0010",
+        "obs-0001",
+        "obs-0002",
+        "obs-0004",
+        "obs-0005"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 2,
+        "dom_rendered": 2
+      },
+      "fixture": "healthy-01.ndjson"
+    },
+    {
+      "case": "stale-device",
+      "trial": 1,
+      "expected": "sensor",
+      "predicted": "sensor",
+      "rule_baseline": "sensor",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_sample"
+      ],
+      "citation_ids": [
+        "obs-0006"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 2173.564,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "stale-device-01.ndjson"
+    },
+    {
+      "case": "queue-full",
+      "trial": 1,
+      "expected": "gateway",
+      "predicted": "gateway",
+      "rule_baseline": "gateway",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 9,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "gateway_drop"
+      ],
+      "citation_ids": [
+        "obs-0008"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": null,
+        "gateway_dropped": true,
+        "sample_age_ms": 0.003,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "queue-full-01.ndjson"
+    },
+    {
+      "case": "invalid-payload",
+      "trial": 1,
+      "expected": "api",
+      "predicted": "api",
+      "rule_baseline": "api",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "api_reject"
+      ],
+      "citation_ids": [
+        "obs-0009"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 422,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "invalid-payload-01.ndjson"
+    },
+    {
+      "case": "stale-browser",
+      "trial": 1,
+      "expected": "browser",
+      "predicted": "browser",
+      "rule_baseline": "browser",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_render"
+      ],
+      "citation_ids": [
+        "obs-0009",
+        "obs-0010"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 3.168,
+        "api_stored": 2,
+        "dom_rendered": 1
+      },
+      "fixture": "stale-browser-01.ndjson"
+    },
+    {
+      "case": "overlapping",
+      "trial": 1,
+      "expected": "unknown",
+      "predicted": "unknown",
+      "rule_baseline": "unknown",
+      "decision_source": "abstention",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_sample",
+        "api_reject"
+      ],
+      "citation_ids": [
+        "obs-0006",
+        "obs-0009"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 422,
+        "gateway_dropped": false,
+        "sample_age_ms": 2178.003,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "overlapping-01.ndjson"
+    },
+    {
+      "case": "partial-telemetry",
+      "trial": 1,
+      "expected": "unknown",
+      "predicted": "unknown",
+      "rule_baseline": "unknown",
+      "decision_source": "abstention",
+      "model_score": null,
+      "events": 2,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [],
+      "citation_ids": [],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 2,
+        "dom_rendered": 2
+      },
+      "fixture": "partial-telemetry-01.ndjson"
+    },
+    {
+      "case": "healthy",
+      "trial": 2,
+      "expected": "healthy",
+      "predicted": "healthy",
+      "rule_baseline": "healthy",
+      "decision_source": "model",
+      "model_score": 0.9996933753413969,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "render_matches",
+        "stages_complete"
+      ],
+      "citation_ids": [
+        "obs-0004",
+        "obs-0005",
+        "obs-0009",
+        "obs-0010",
+        "obs-0001",
+        "obs-0002",
+        "obs-0004",
+        "obs-0005"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.001,
+        "api_stored": 2,
+        "dom_rendered": 2
+      },
+      "fixture": "healthy-02.ndjson"
+    },
+    {
+      "case": "stale-device",
+      "trial": 2,
+      "expected": "sensor",
+      "predicted": "sensor",
+      "rule_baseline": "sensor",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_sample"
+      ],
+      "citation_ids": [
+        "obs-0006"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 2166.158,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "stale-device-02.ndjson"
+    },
+    {
+      "case": "queue-full",
+      "trial": 2,
+      "expected": "gateway",
+      "predicted": "gateway",
+      "rule_baseline": "gateway",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 9,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "gateway_drop"
+      ],
+      "citation_ids": [
+        "obs-0008"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": null,
+        "gateway_dropped": true,
+        "sample_age_ms": 0.002,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "queue-full-02.ndjson"
+    },
+    {
+      "case": "invalid-payload",
+      "trial": 2,
+      "expected": "api",
+      "predicted": "api",
+      "rule_baseline": "api",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "api_reject"
+      ],
+      "citation_ids": [
+        "obs-0009"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 422,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "invalid-payload-02.ndjson"
+    },
+    {
+      "case": "stale-browser",
+      "trial": 2,
+      "expected": "browser",
+      "predicted": "browser",
+      "rule_baseline": "browser",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_render"
+      ],
+      "citation_ids": [
+        "obs-0009",
+        "obs-0010"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 1.404,
+        "api_stored": 2,
+        "dom_rendered": 1
+      },
+      "fixture": "stale-browser-02.ndjson"
+    },
+    {
+      "case": "overlapping",
+      "trial": 2,
+      "expected": "unknown",
+      "predicted": "unknown",
+      "rule_baseline": "unknown",
+      "decision_source": "abstention",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_sample",
+        "api_reject"
+      ],
+      "citation_ids": [
+        "obs-0006",
+        "obs-0009"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 422,
+        "gateway_dropped": false,
+        "sample_age_ms": 2161.922,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "overlapping-02.ndjson"
+    },
+    {
+      "case": "partial-telemetry",
+      "trial": 2,
+      "expected": "unknown",
+      "predicted": "unknown",
+      "rule_baseline": "unknown",
+      "decision_source": "abstention",
+      "model_score": null,
+      "events": 2,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [],
+      "citation_ids": [],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 2,
+        "dom_rendered": 2
+      },
+      "fixture": "partial-telemetry-02.ndjson"
+    },
+    {
+      "case": "healthy",
+      "trial": 3,
+      "expected": "healthy",
+      "predicted": "healthy",
+      "rule_baseline": "healthy",
+      "decision_source": "model",
+      "model_score": 0.9996933753413969,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "render_matches",
+        "stages_complete"
+      ],
+      "citation_ids": [
+        "obs-0004",
+        "obs-0005",
+        "obs-0009",
+        "obs-0010",
+        "obs-0001",
+        "obs-0002",
+        "obs-0004",
+        "obs-0005"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 2,
+        "dom_rendered": 2
+      },
+      "fixture": "healthy-03.ndjson"
+    },
+    {
+      "case": "stale-device",
+      "trial": 3,
+      "expected": "sensor",
+      "predicted": "sensor",
+      "rule_baseline": "sensor",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_sample"
+      ],
+      "citation_ids": [
+        "obs-0006"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 2168.403,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "stale-device-03.ndjson"
+    },
+    {
+      "case": "queue-full",
+      "trial": 3,
+      "expected": "gateway",
+      "predicted": "gateway",
+      "rule_baseline": "gateway",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 9,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "gateway_drop"
+      ],
+      "citation_ids": [
+        "obs-0008"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": null,
+        "gateway_dropped": true,
+        "sample_age_ms": 0.002,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "queue-full-03.ndjson"
+    },
+    {
+      "case": "invalid-payload",
+      "trial": 3,
+      "expected": "api",
+      "predicted": "api",
+      "rule_baseline": "api",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "api_reject"
+      ],
+      "citation_ids": [
+        "obs-0009"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 422,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "invalid-payload-03.ndjson"
+    },
+    {
+      "case": "stale-browser",
+      "trial": 3,
+      "expected": "browser",
+      "predicted": "browser",
+      "rule_baseline": "browser",
+      "decision_source": "rule",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_render"
+      ],
+      "citation_ids": [
+        "obs-0009",
+        "obs-0010"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 2.158,
+        "api_stored": 2,
+        "dom_rendered": 1
+      },
+      "fixture": "stale-browser-03.ndjson"
+    },
+    {
+      "case": "overlapping",
+      "trial": 3,
+      "expected": "unknown",
+      "predicted": "unknown",
+      "rule_baseline": "unknown",
+      "decision_source": "abstention",
+      "model_score": null,
+      "events": 10,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [
+        "stale_sample",
+        "api_reject"
+      ],
+      "citation_ids": [
+        "obs-0006",
+        "obs-0009"
+      ],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 422,
+        "gateway_dropped": false,
+        "sample_age_ms": 2163.708,
+        "api_stored": 1,
+        "dom_rendered": 1
+      },
+      "fixture": "overlapping-03.ndjson"
+    },
+    {
+      "case": "partial-telemetry",
+      "trial": 3,
+      "expected": "unknown",
+      "predicted": "unknown",
+      "rule_baseline": "unknown",
+      "decision_source": "abstention",
+      "model_score": null,
+      "events": 2,
+      "valid_ids": true,
+      "evidence_features_correct": true,
+      "cited_features": [],
+      "citation_ids": [],
+      "runtime_assertions_pass": true,
+      "observed": {
+        "http_status": 201,
+        "gateway_dropped": false,
+        "sample_age_ms": 0.002,
+        "api_stored": 2,
+        "dom_rendered": 2
+      },
+      "fixture": "partial-telemetry-03.ndjson"
+    }
+  ]
+}

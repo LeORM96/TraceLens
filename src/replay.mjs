@@ -38,7 +38,7 @@ try{
     const hasAssertion=!Array.isArray(fixture)&&fixture!=null&&(Object.hasOwn(fixture,"expectedDiagnostic")||Object.hasOwn(fixture,"expectedCitations"));
     if(hasAssertion&&(fixture.expectedDiagnostic!==r.label||!Array.isArray(fixture.expectedCitations)||JSON.stringify([...fixture.expectedCitations].sort())!==JSON.stringify(actualCitations)))throw Error("Replay assertion failed.");
     if(expect!==undefined&&expect!==r.label)throw Error("Expected "+expect+" but got "+r.label+".");
-    const output={label:r.label,diagnosis:r.diagnosis,layer:r.layer,score:r.score,reason:r.reason,citations:r.citations,actions:r.actions,baseline:r.baseline};
+    const output={label:r.label,diagnosis:r.diagnosis,layer:r.layer,score:r.score,decisionSource:r.decisionSource,reason:r.reason,citations:r.citations,actions:r.actions,baseline:r.baseline};
     if(mode==="redact")console.log(JSON.stringify(redactedReproduction(r),null,2));
     else if(mode==="json")console.log(JSON.stringify({...output,assertions:{fixture:hasAssertion?"passed":"not_requested",expectedLabel:expect===undefined?"not_requested":"passed"}},null,2));
     else{

@@ -1,0 +1,10 @@
+{"id": "obs-0001", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:22.334+00:00", "stage": "device", "type": "sample", "seq": 1, "age_ms": 0.002, "value": 20.1}
+{"id": "obs-0002", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:22.334+00:00", "stage": "gateway", "type": "receive", "seq": 1}
+{"id": "obs-0003", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:22.334+00:00", "stage": "gateway", "type": "forward", "seq": 1}
+{"id": "obs-0004", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:22.335+00:00", "stage": "api", "type": "store", "seq": 1, "status": 201, "value": 20.1}
+{"id": "obs-0005", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:22.349+00:00", "stage": "browser", "type": "render", "seq": 1}
+{"id": "obs-0006", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:24.507+00:00", "stage": "device", "type": "sample", "seq": 1, "age_ms": 2173.564, "value": 20.1}
+{"id": "obs-0007", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:24.507+00:00", "stage": "gateway", "type": "receive", "seq": 1}
+{"id": "obs-0008", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:24.507+00:00", "stage": "gateway", "type": "forward", "seq": 1}
+{"id": "obs-0009", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:24.509+00:00", "stage": "api", "type": "store", "seq": 1, "status": 201, "value": 20.1}
+{"id": "obs-0010", "trace": "4e145b55ad52418696e302733532f571", "timestamp": "2026-12-29T06:31:24.529+00:00", "stage": "browser", "type": "render", "seq": 1}

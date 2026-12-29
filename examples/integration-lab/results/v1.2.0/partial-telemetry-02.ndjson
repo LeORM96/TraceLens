@@ -1,0 +1,2 @@
+{"id": "obs-0005", "trace": "3c766ff5425244c9bbc372a29de0bfd6", "timestamp": "2026-12-29T06:31:38.388+00:00", "stage": "browser", "type": "render", "seq": 1}
+{"id": "obs-0010", "trace": "3c766ff5425244c9bbc372a29de0bfd6", "timestamp": "2026-12-29T06:31:38.398+00:00", "stage": "browser", "type": "render", "seq": 2}

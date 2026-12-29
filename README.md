@@ -5,6 +5,8 @@ TraceLens is a small, no-key, open-source fault-investigation lab. Replay synthe
 
 **[Try the public demo](https://leorm96.github.io/TraceLens/)** — no login or API key required.
 
+**[Controlled runtime integration case study](examples/integration-lab/README.md)**: 21 genuine local software-pipeline trials captured from executed HTTP, queue and Chromium components (emulated sensor). The initial gate scored 9/21; the explicit rule fallback now yields 21/21, including six correct abstentions. Raw captures and limitations are public. This is not field or independent-user validation.
+
 [![Regression tests](https://github.com/LeORM96/TraceLens/actions/workflows/test.yml/badge.svg)](https://github.com/LeORM96/TraceLens/actions/workflows/test.yml) · [MIT license](LICENSE) · [Releases](https://github.com/LeORM96/TraceLens/releases) · [Contributor guide](CONTRIBUTING.md)
 
 TraceLens is early-stage. It is useful for teaching incident diagnosis, rehearsing synthetic failures, and creating repeatable regression fixtures for instrumented device-to-cloud pipelines. No adoption or production-accuracy claim is made.
@@ -69,7 +71,7 @@ Each input object requires a unique nonempty `id`, a common `trace` correlation 
 
 ### Machine learning / evaluation
 
-A dependency-free Bernoulli Naive Bayes model learns class priors and feature likelihoods from 400 seeded, labeled synthetic traces (80 each for healthy, sensor, gateway, API and browser); labels are kept outside event inputs. Laplace smoothing prevents zero-probability features. Model scores are normalized, **not calibrated confidence**. Coverage and corroborating feature gates abstain rather than invent causes. The simulator creates noise, heartbeat variation, dropped observations, and distinct trace/sequence IDs. Held-out seeds are disjoint; ambiguous and sparse cases are evaluated but excluded from training. The evaluator separately checks the rules baseline and citation ID validity.
+A dependency-free Bernoulli Naive Bayes model learns class priors and feature likelihoods from 400 seeded, labeled synthetic traces (80 each for healthy, sensor, gateway, API and browser); labels are kept outside event inputs. Laplace smoothing prevents zero-probability features. Model scores are normalized, **not calibrated confidence**. Coverage and corroborating feature gates abstain rather than invent causes. An observed single explicit fault across at least three stages can override an unsupported model verdict using a separately labeled rule-supported fallback with no model confidence; conflicting or sparse traces remain unknown. The simulator creates noise, heartbeat variation, dropped observations, and distinct trace/sequence IDs. Held-out seeds are disjoint; ambiguous and sparse cases are evaluated but excluded from training. The evaluator separately checks the rules baseline and citation ID validity.
 
 Current benchmark: 245/245 held-out synthetic verdicts correct, including 70/70 expected abstentions; baseline also 245/245. All 245 traces have valid citation references. This demonstrates reproducibility on known signatures, **not superiority over rules, generalization to real logs, or causal proof**. Real installations require adapters, domain-specific thresholds, independent labeled incident corpora, and model validation. Neither this tool nor its suggested investigation checklist automatically changes systems.
 

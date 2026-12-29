@@ -27,7 +27,7 @@ The last command checks the exported fixture's expected verdict AND cited IDs. U
 
 ## 3. Interpret results
 
-The model returns a label, evidence-linked investigation checklist, normalized model score (not calibrated probability), and rule baseline. A low-coverage or conflicting trace can result in `unknown`; do not treat it as a successful diagnosis for a known failure. The two choices of export differ:
+The model returns a label, evidence-linked investigation checklist, normalized model score (not calibrated probability), and rule baseline. A low-coverage or conflicting trace can result in `unknown`; do not treat it as a successful diagnosis for a known failure. If an explicit single failure is observed across sufficient stages yet the model disagrees, the tool can use a rule-supported verdict with null model score; it identifies this decision source. The two choices of export differ:
 
 - Full replay: normalized source fields, intended for your private local investigation.
 - Redacted replay: synthetic IDs/timestamps, rank-preserving sequence comparisons, threshold buckets and removed text/values. The pattern of events may still identify an incident. Check before sharing. This is a diagnostic reproduction, not an original trace or a latency analysis artifact.
@@ -39,3 +39,5 @@ Map explicit observations (not a guessed cause) to the documented event contract
 ## 5. Evaluate honestly
 
 Run `npm test` and `npm run evaluate`. The benchmark is generated from the same conceptual simulator as training, so it is a regression test, not an independent estimate of field accuracy. For a real pilot, label incidents independently, separate train/test incidents, report false positives and abstentions, and avoid publishing raw logs.
+
+For an executed example rather than a handwritten log, see the [controlled runtime test harness and results](../examples/integration-lab/README.md).

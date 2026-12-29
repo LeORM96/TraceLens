@@ -13,7 +13,7 @@ function render(){
     const events=r.events.filter(e=>e.stage===stage);const fault=r.label===stage||(r.label==="sensor"&&stage==="device");
     const el=node("div",undefined,"stage"+(fault?" fault":""));el.append(node("div",icons[stage],"stage-index"),node("strong",title(stage)),node("small",events.length?events.length+" events · "+(fault?"Likely failure": "Observed"):"No observation"));return el;
   }));
-  $("verdict-tag").textContent=r.label==="unknown"?"ABSTAINED":"EVIDENCE LINKED";
+  $("verdict-tag").textContent=r.label==="unknown"?"ABSTAINED":r.decisionSource==="rule"?"RULE-SUPPORTED":"EVIDENCE LINKED";
   const main=node("div",undefined,"verdict-main"),copy=node("div");copy.append(node("strong",r.diagnosis),node("p",r.layer+" · "+r.reason));main.append(copy,node("span",r.score===null?"—":displayScore(r.score),"verdict-score"));$("verdict").replaceChildren(main);
   $("scores").replaceChildren(...r.ranked.map(s=>{const row=node("div",undefined,"score"),track=node("div",undefined,"track"),bar=node("div",undefined,"fill");bar.style.width=percent(s.score);track.append(bar);row.append(node("span",title(s.label)),track,node("span",displayScore(s.score)));return row;}));
   const baseline=node("div",undefined,"baseline");baseline.append("Rule baseline: ",node("strong",CASES[r.baseline].name)," · "+(r.baseline===r.label?"agrees":"differs"));$("baseline").replaceChildren(baseline);

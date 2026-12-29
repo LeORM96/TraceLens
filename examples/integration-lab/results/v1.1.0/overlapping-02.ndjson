@@ -1,0 +1,10 @@
+{"id": "obs-0001", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:53.891+00:00", "stage": "device", "type": "sample", "seq": 1, "age_ms": 0.002, "value": 20.1}
+{"id": "obs-0002", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:53.891+00:00", "stage": "gateway", "type": "receive", "seq": 1}
+{"id": "obs-0003", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:53.891+00:00", "stage": "gateway", "type": "forward", "seq": 1}
+{"id": "obs-0004", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:53.894+00:00", "stage": "api", "type": "store", "seq": 1, "status": 201, "value": 20.1}
+{"id": "obs-0005", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:53.907+00:00", "stage": "browser", "type": "render", "seq": 1}
+{"id": "obs-0006", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:56.060+00:00", "stage": "device", "type": "sample", "seq": 1, "age_ms": 2169.044, "value": 20.1}
+{"id": "obs-0007", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:56.061+00:00", "stage": "gateway", "type": "receive", "seq": 1}
+{"id": "obs-0008", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:56.061+00:00", "stage": "gateway", "type": "forward", "seq": 1}
+{"id": "obs-0009", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:56.068+00:00", "stage": "api", "type": "reject", "seq": 1, "status": 422}
+{"id": "obs-0010", "trace": "1eb72e55669f4a06959a6a0058c20483", "timestamp": "2026-12-29T06:29:56.085+00:00", "stage": "browser", "type": "render", "seq": 1}
